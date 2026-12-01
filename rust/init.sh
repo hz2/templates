@@ -19,15 +19,13 @@ cd "$(dirname "$0")"
 # every text file except this script and flake.lock
 files=$(grep -rlI --exclude-dir=.git --exclude-dir=target \
   --exclude=init.sh --exclude=flake.lock \
-  -e rust-template -e rust_template -e 'github.com/hz2/' -e "owner == 'hz2'" . || true)
+  -e rust-template -e rust_template -e 'github.com/hz2/' . || true)
 
 for f in $files; do
   sed -i.bak \
     -e "s/rust-template/$name/g" \
     -e "s/rust_template/$ident/g" \
     -e "s#github.com/hz2/#github.com/$owner/#g" \
-    -e "s#gh/hz2/#gh/$owner/#g" \
-    -e "s/repository_owner == 'hz2'/repository_owner == '$owner'/g" \
     "$f"
   rm -f "$f.bak"
 done

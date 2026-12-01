@@ -7,7 +7,7 @@
 #align(center)[
   #text(17pt, weight: "bold")[Paper Title] \
   #v(0.5em)
-  #text(11pt)[Jason Devers]
+  #text(11pt)[Author Name]
 ]
 
 #v(1em)

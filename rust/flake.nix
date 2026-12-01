@@ -165,7 +165,6 @@
               pkgs.cargo-audit
               pkgs.cargo-semver-checks
               pkgs.cargo-machete
-              pkgs.release-plz
             ];
           };
 

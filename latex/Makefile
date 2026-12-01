@@ -7,7 +7,7 @@ notes: figures
 	latexmk notes.tex
 
 figures:
-	./scripts/export-figures.sh
+	bash scripts/export-figures.sh
 
 watch: figures
 	latexmk -pvc main.tex

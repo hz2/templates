@@ -57,13 +57,19 @@ make build
 make notes
 ```
 
-The first Typst build downloads packages from its package registry. See each template's README
-for its tools, output files, and diagram workflow.
+Every template's gate is `nix flake check`; for Typst and LaTeX it builds both PDFs in the
+sandbox, offline. See each template's README for its tools, output files, and diagram workflow.
 
 ## Develop a template
 
 Each directory is independently instantiable with `nix flake new -t .#<name> <directory>`.
 Keep changes and language-specific dependencies inside that directory. Register new templates
-in the root `flake.nix`, document them in this table, and cover instantiation in the root CI.
+in the root `flake.nix` and document them in this table. Before merging, run the gate on one of
+our machines; there is no hosted CI:
+
+```sh
+bash scripts/check.sh            # every template
+bash scripts/check.sh typst      # one template
+```
 
 The original Rust, Typst and LaTeX repository histories are preserved as merge parents.

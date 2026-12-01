@@ -11,11 +11,11 @@ Two entry points share `template/`:
   written directly inline as you go (no abstract, no splitting into section
   files).
 
-## CI
+## Checks
 
-`.github/workflows/build.yml` builds both `main.typ` and `notes.typ` (via
-`nix develop`) on every push/PR and uploads the resulting PDFs as workflow
-artifacts -- a quick way to catch a broken build without compiling locally.
+`nix flake check` builds both `main.typ` and `notes.typ` in the Nix
+sandbox, offline, plus formatting checks. `nix build` puts the PDFs in
+`result/`. There is no hosted CI; run it on your own machines.
 
 ## Setup
 
@@ -26,10 +26,10 @@ nix develop
 gives you `typst`, `typstyle`, `ipe`, `ipetoipe`, `iperender`, and
 `pdftoppm` in `$PATH`.
 
-The theorem boxes (`@preview/ctheorems`) and the cetz diagram package
-(`@preview/cetz`) are fetched from the Typst package registry on first
-`typst compile` -- that first run needs network access; after that they're
-cached locally and builds work offline.
+The `@preview` packages (`ctheorems`, `cetz`) come from nixpkgs through
+`typst.withPackages` in `flake.nix`, so builds need no network. To use
+another package, add it there with the exact version the `#import` names
+(`p.<name>_<x>_<y>_<z>`).
 
 ## Building
 
