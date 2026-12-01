@@ -11,11 +11,11 @@ Two entry points share the same `preamble/`:
   into section files) -- for the "keep adding to this doc over a course/
   project" case rather than a finished paper.
 
-## CI
+## Checks
 
-`.github/workflows/build.yml` builds both `main.tex` and `notes.tex` (via
-`nix develop`) on every push/PR and uploads the resulting PDFs as workflow
-artifacts -- a quick way to catch a broken build without compiling locally.
+`nix flake check` builds both `main.tex` and `notes.tex` in the Nix
+sandbox, offline, plus formatting checks. `nix build` puts the PDFs in
+`result/`. There is no hosted CI; run it on your own machines.
 
 ## Setup
 

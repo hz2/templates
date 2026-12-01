@@ -1,9 +1,7 @@
 # rust-template
 
-[![CI](https://github.com/hz2/rust-template/actions/workflows/ci.yml/badge.svg)](https://github.com/hz2/rust-template/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/rust-template.svg)](https://crates.io/crates/rust-template)
 [![docs.rs](https://img.shields.io/docsrs/rust-template)](https://docs.rs/rust-template)
-[![codecov](https://codecov.io/gh/hz2/rust-template/graph/badge.svg)](https://codecov.io/gh/hz2/rust-template)
 [![MSRV](https://img.shields.io/crates/msrv/rust-template)](Cargo.toml)
 [![license](https://img.shields.io/crates/l/rust-template.svg)](#license)
 
@@ -41,7 +39,8 @@ every tool the recipes below need. Without nix, rustup reads the same
 `nix flake check` is the single source of truth: fmt (rust, toml, nix),
 clippy, tests, docs with `--deny warnings`, cargo-deny, cargo-audit, the
 MSRV build, a no-default-features build, coverage, and a benchmark smoke
-run. CI runs it on Linux and macOS, plus a plain `cargo test` on Windows.
+run. There is no hosted CI: run it on your own machines, before pushing
+or as a merge gate on a build host.
 
 ### Math in docs
 
@@ -53,21 +52,15 @@ runs, so write `\\` as `\\\\` and avoid `*` inside math (use `\ast`).
 ### Releasing
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org).
-[release-plz](https://release-plz.dev) keeps a release PR open that bumps the
-version and updates `CHANGELOG.md`; merging it tags, creates a GitHub
-release, and publishes to crates.io.
+To publish a release by hand:
 
-One-time setup:
-
-1. Publish `0.1.0` by hand with `cargo publish` (crates.io cannot trust a
-   crate that does not exist yet).
-2. On crates.io, add a trusted publisher for this repo, workflow
-   `release-plz.yml`, environment `release`.
-3. Enable "Allow GitHub Actions to create and approve pull requests" in the
-   repo settings. Optionally add a `RELEASE_PLZ_TOKEN` secret (fine-grained
-   PAT) so release PRs trigger CI.
-4. Sign in to [Codecov](https://codecov.io) with GitHub and enable the repo;
-   uploads authenticate with OIDC, so no token secret is needed.
+```sh
+just ci                      # full gate
+just semver                  # public api breakage vs the last release
+# bump `version` in Cargo.toml, commit as `chore: release vX.Y.Z`
+cargo publish
+git tag vX.Y.Z && git push --tags
+```
 
 ## License
 

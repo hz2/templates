@@ -9,7 +9,7 @@ notes: figures
 	typst compile notes.typ build/notes.pdf
 
 figures:
-	./scripts/export-figures.sh
+	bash scripts/export-figures.sh
 
 watch: figures
 	mkdir -p build

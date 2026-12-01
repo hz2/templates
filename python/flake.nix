@@ -21,21 +21,24 @@
           python = pkgs.python3.withPackages (ps: [ ps.pytest ]);
         in
         {
-          default = pkgs.runCommand "python-check" {
-            nativeBuildInputs = [
-              python
-              pkgs.ruff
-            ];
-            src = lib.cleanSource ./.;
-          } ''
-            cp -r "$src" project
-            chmod -R u+w project
-            cd project
-            ruff check .
-            ruff format --check .
-            python -m pytest -q
-            touch "$out"
-          '';
+          default =
+            pkgs.runCommand "python-check"
+              {
+                nativeBuildInputs = [
+                  python
+                  pkgs.ruff
+                ];
+                src = lib.cleanSource ./.;
+              }
+              ''
+                cp -r "$src" project
+                chmod -R u+w project
+                cd project
+                ruff check .
+                ruff format --check .
+                python -m pytest -q
+                touch "$out"
+              '';
         }
       );
       devShells = forAllSystems (pkgs: {
@@ -46,8 +49,11 @@
           ];
         };
       });
-      formatter = forAllSystems (pkgs: pkgs.writeShellScriptBin "python-format" ''
-        exec ${pkgs.ruff}/bin/ruff format "$@"
-      '');
+      formatter = forAllSystems (
+        pkgs:
+        pkgs.writeShellScriptBin "python-format" ''
+          exec ${pkgs.ruff}/bin/ruff format "$@"
+        ''
+      );
     };
 }

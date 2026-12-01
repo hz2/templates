@@ -35,7 +35,7 @@ cov:
 cov-html:
     cargo llvm-cov --all-features --html --open
 
-# coverage as lcov.info, for editors and codecov
+# coverage as lcov.info, for editors
 cov-lcov:
     cargo llvm-cov --all-features --lcov --output-path lcov.info
 

@@ -15,7 +15,11 @@ figure pipelines (Ipe and cetz) follows, for reference.
 This template ships two example diagrams: one authored in Ipe and exported
 to svg, and one drawn natively with cetz -- see @fig-ipe and @fig-cetz.
 
-#fig(70%, "example", [An example diagram exported from `figures/ipe/example.ipe`]) <fig-ipe>
+#fig(
+  70%,
+  "example",
+  [An example diagram exported from `figures/ipe/example.ipe`],
+) <fig-ipe>
 
 #figure(
   example-diagram(),
